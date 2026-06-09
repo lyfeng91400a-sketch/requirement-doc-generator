@@ -1,0 +1,19 @@
+<!--
+  可选 Demo 模块：modules.demo=true 时插入到合适章节末尾。
+  同时需在顶栏加入 toggle-btn，在 </body> 前加入 view-prototype 区块，
+  并在 <script> 中加入 templates/base/demo-script.js 内容。
+  参考 requirement-confirm.template.html 中 demo-block 结构。
+-->
+
+<div class="demo-block mt-8">
+    <h3 class="section-heading">
+        <span class="section-num">{{demo.section_num}}</span>
+        <span class="section-title">在线演示</span>
+    </h3>
+    <p class="text-slate-600 mb-4 text-lg text-justify">
+        {{sections.demo_intro}}
+        <a href="{{demo.url}}" target="_blank" rel="noopener noreferrer" class="text-sky-600 underline font-medium hover:text-sky-800">直接访问演示链接</a>
+        进行体验。
+    </p>
+    <!-- 以下结构与 requirement-confirm 模板 demo-block 相同 -->
+</div>

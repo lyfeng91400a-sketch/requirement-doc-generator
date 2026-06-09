@@ -1,0 +1,144 @@
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+            background-color: #f7f5f0;
+            color: #2c3e50;
+        }
+        .hero-pattern {
+            background-image: {{theme.hero_gradient}};
+        }
+        .accent-main { color: {{theme.accent_color}}; }
+        .bg-accent-main { background-color: {{theme.accent_color}}; }
+        .border-accent-main { border-color: {{theme.accent_color}}; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+        /* 章节编号：1. / 1.1 / 1.1.1 */
+        .chapter-heading {
+            display: flex;
+            align-items: baseline;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        .chapter-num {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: {{theme.accent_color}};
+            flex-shrink: 0;
+            min-width: 2rem;
+        }
+        .chapter-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            letter-spacing: 0.05em;
+            margin: 0;
+        }
+        .section-heading {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+            margin-top: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+        .section-num {
+            font-weight: 600;
+            color: {{theme.accent_color}};
+            flex-shrink: 0;
+        }
+        .section-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #334155;
+            margin: 0;
+        }
+        .subsection-heading {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .subsection-num {
+            font-weight: 600;
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+        .subsection-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #475569;
+            margin: 0;
+        }
+        .pdf-section-appendix .chapter-num {
+            font-size: 1.25rem;
+            min-width: auto;
+        }
+        .demo-web-container {
+            width: 100%;
+            max-width: 800px;
+            height: 600px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .demo-web-header {
+            background-color: #f1f5f9;
+            border-bottom: 1px solid #cbd5e1;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+        }
+        .demo-web-controls { display: flex; gap: 6px; }
+        .demo-web-controls span {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #cbd5e1;
+        }
+        .demo-web-controls span:nth-child(1) { background-color: #ef4444; }
+        .demo-web-controls span:nth-child(2) { background-color: #f59e0b; }
+        .demo-web-controls span:nth-child(3) { background-color: #22c55e; }
+        .demo-web-title {
+            flex: 1;
+            text-align: center;
+            font-family: sans-serif;
+            font-size: 13px;
+            color: #64748b;
+            margin-right: 42px;
+        }
+        .demo-iframe, .full-demo-iframe {
+            width: 100%;
+            border: none;
+            display: block;
+        }
+        .demo-iframe { flex: 1; }
+        .full-demo-iframe { height: 100%; }
+        @media (max-width: 768px) {
+            .demo-web-container { height: 80vh; }
+        }
+        .view-hidden { display: none !important; }
+        @media print {
+            #top-bar, #view-prototype, #download-pdf-btn, .screen-only { display: none !important; }
+        }
+        #pdf-generating-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.92);
+            z-index: 99999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #334155;
+        }
+        #pdf-generating-overlay.active { display: flex; }
+        .pdf-section { break-inside: avoid; page-break-inside: avoid; }
+        .html2pdf__page-break { page-break-before: always; break-before: page; height: 0; }
